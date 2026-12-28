@@ -61,7 +61,9 @@ const fetchMovies = async (query = '') => {
 
    setMovieList(data.results || []);
 
-   updateSearchCount();
+   if (query && data.results?.length > 0) {
+    updateSearchCount(query, data.results[0]);
+   }
   } catch (error) {
     console.error(`Error fetching movies: ${error}`);
     setErrorMessage('Error fetching movies. Please try again later.');
@@ -103,6 +105,10 @@ useEffect(() => {
           )}
 
         </section>
+
+        <footer className="mt-10 text-center text-sm text-gray-400">
+          Movie data from <a href="https://www.themoviedb.org" target="_blank" rel="noreferrer" className="underline">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.
+        </footer>
       </div>
     </main>
   )
